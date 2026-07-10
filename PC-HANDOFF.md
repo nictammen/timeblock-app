@@ -9,8 +9,10 @@
 
 - Repo: https://github.com/nictammen/timeblock-app
 - CI: `.github/workflows/build-ios.yml` builds an **unsigned** `TimeBlock.ipa`
-  on every push to `main`; download it from the workflow run's artifacts
-  (GitHub → Actions → latest run → Artifacts → `TimeBlock-ipa`).
+  on every push to `main`. The newest build is always at:
+  **https://github.com/nictammen/timeblock-app/releases/latest**
+  (direct file: `.../releases/latest/download/TimeBlock.ipa` — works in
+  Safari on the iPhone, no login needed).
 - The iPhone runs iOS 26. The app's deployment target is iOS 26.0.
 - The app uses no special entitlements (no push, no app groups), so free
   Apple ID signing via AltStore works.
@@ -30,13 +32,12 @@
 
 ## Installing / updating TimeBlock
 
-1. Download `TimeBlock-ipa` artifact from the latest green Actions run,
-   unzip it to get `TimeBlock.ipa`.
-2. Easiest: open the .ipa on the iPhone (AirDrop-less options: download it in
-   Safari on the phone while logged into GitHub, or transfer via iTunes file
-   sharing) and share it to AltStore. Alternative: AltServer tray icon →
+1. Easiest: on the iPhone, open Safari and download
+   https://github.com/nictammen/timeblock-app/releases/latest/download/TimeBlock.ipa
+   then open it from Files and share it to AltStore.
+   Alternative: download the same URL on the PC, then AltServer tray icon →
    Sideload .ipa → pick the file (phone on USB).
-3. AltStore signs it with the free certificate and installs.
+2. AltStore signs it with the free certificate and installs.
 
 ## Ongoing care
 

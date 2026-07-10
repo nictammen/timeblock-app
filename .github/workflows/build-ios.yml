@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-latest
@@ -49,3 +52,13 @@ jobs:
           name: TimeBlock-ipa
           path: TimeBlock.ipa
           retention-days: 90
+
+      - name: Publish to "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create latest TimeBlock.ipa \
+            --title "TimeBlock (latest build)" \
+            --notes "Unsigned IPA from commit ${GITHUB_SHA::7}. Install via AltStore — see PC-HANDOFF.md." \
+            --latest
